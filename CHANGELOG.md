@@ -3,6 +3,17 @@
 Only versions published in this repository are listed. Each entry links to its GitHub release,
 which contains the package, its checksum and the software bill of materials.
 
+## [0.1.29](https://github.com/herbalydigital/queuehunter-free/releases/tag/v0.1.29) — 2026-11-30
+
+- Licensing behind a proxy: the license check uses `HTTPS_PROXY` and `NO_PROXY` again (set them in
+  `.env`). Installations that reach the internet only through a proxy can upgrade. Without a proxy
+  setting the check connects directly, as in 0.1.28. Only the proxy setting is taken from the
+  environment: certificate verification, timeouts and error codes are unchanged; an unreachable
+  proxy is handled like an unreachable licensing service (offline grace). Broker connections never
+  use the proxy.
+- No other configuration changes are needed. Upgrades keep your existing settings and captured
+  messages.
+
 ## [0.1.28](https://github.com/herbalydigital/queuehunter-free/releases/tag/v0.1.28) — 2026-11-30
 
 - Licensing: the license is now checked with the QueueHunter licensing service at `queuehunter.com`
