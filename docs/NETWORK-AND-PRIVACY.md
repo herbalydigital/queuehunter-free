@@ -4,7 +4,7 @@
 
 | Destination | Purpose | Data sent |
 |---|---|---|
-| `api.keygen.sh` (HTTPS) | License validation at start and once a day | License key, a random installation id, the machine name `QueueHunter on-prem` |
+| `queuehunter.com` (HTTPS, direct connection) | License activation at start and renewal once a day | License key, a random installation id, a random one-time value |
 | Your RabbitMQ / Kafka brokers | Message capture | Broker credentials you configure |
 
 QueueHunter sends **no message contents, broker names or usage telemetry** to us or to the

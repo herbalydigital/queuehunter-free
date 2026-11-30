@@ -58,9 +58,9 @@ együttműködési célú visszafejtést).
 
 ## 5. Licencellenőrzés és adatok
 
-A Szoftver induláskor és naponta egyszer ellenőrzi a licenckulcsot a Licencadó licenckezelő
-szolgáltatásánál (Keygen). Az ellenőrzés a licenckulcsot, egy véletlenszerű telepítésazonosítót
-és egy rögzített gépnevet küldi el; üzenettartalmat, brokerneveket vagy használati telemetriát
+A Szoftver induláskor és naponta egyszer ellenőrzi a licenckulcsot a Licencadó saját licenckezelő
+szolgáltatásánál (queuehunter.com). Az ellenőrzés a licenckulcsot, egy véletlenszerű
+telepítésazonosítót és egy véletlenszerű egyszeri értéket küldi el; üzenettartalmat, brokerneveket vagy használati telemetriát
 nem. A rögzített üzenetek kizárólag az Ön környezetében tárolódnak; Ön felel azért, hogy
 jogosult hozzáférni és kezelni őket, valamint a szerver, a mentések és a hálózati hozzáférés
 védelméért.

@@ -56,9 +56,9 @@ limited by this section.
 
 ## 5. License validation and data
 
-The Software validates the license key with the Licensor's license service (Keygen) at start-up
-and once a day. Validation sends the license key, a random installation identifier and a fixed
-machine name. It does not send message contents, broker names or usage telemetry. Captured
+The Software validates the license key with the Licensor's own license service at queuehunter.com
+at start-up and once a day. Validation sends the license key, a random installation identifier and
+a random one-time value. It does not send message contents, broker names or usage telemetry. Captured
 messages are stored only in your environment; you are responsible for having the right to access
 and process them, and for securing the server, its backups and its network access.
 
