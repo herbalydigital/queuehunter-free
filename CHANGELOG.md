@@ -3,6 +3,12 @@
 Only versions published in this repository are listed. Each entry links to its GitHub release,
 which contains the package, its checksum and the software bill of materials.
 
+## [0.1.38](https://github.com/herbalydigital/queuehunter-free/releases/tag/v0.1.38) — 2026-12-05
+
+- Security (high): `cross-spawn` 7.1.1 in the web build (GHSA-w3gc-668g-rf8f).
+- Security (low): `minimatch` 11.0.10 in the web build (GHSA-3924-r96c-gp9w).
+- No configuration changes are needed. Upgrades keep your existing settings and captured messages.
+
 ## [0.1.35](https://github.com/herbalydigital/queuehunter-free/releases/tag/v0.1.35) — 2026-12-03
 
 - Security (critical): `cross-spawn` in the web build (GHSA-ghv9-86vm-4v8m).
