@@ -14,6 +14,7 @@ Start with `docker compose -p queuehunter-onprem -f compose.prebuilt.yaml ps` an
 | Web UI does not load | Check `PORT`, the host firewall, and that `frontend` is healthy. |
 | No RabbitMQ messages | Wrong exchange, type or routing key; the capture queue must receive copies of what reaches your source queue. Check the `queuehunter-capture` queue in the RabbitMQ management UI. |
 | `NOT_FOUND - no exchange` / `no queue` in the logs | `RABBITMQ_CAPTURE_EXCHANGE` or `RABBITMQ_SOURCE_QUEUE` does not exist. QueueHunter never creates them. |
+| Warning that the capture queue may have no size or idle limit | The queue was created by an earlier version. Delete it once while QueueHunter runs; see [capture queue limits](CONFIGURATION.md#capture-queue-limits). |
 | `ACCESS_REFUSED` | The RabbitMQ account lacks the permissions listed in [configuration](CONFIGURATION.md#rabbitmq). |
 | No Kafka messages | QueueHunter starts at the newest offset; produce a new message. Check `KAFKA_TOPIC`, the security settings and the ACLs. |
 | Your Kafka application lost partitions | `KAFKA_GROUP_ID` was set to the application's group. Clear it or use a dedicated name, then restart. |

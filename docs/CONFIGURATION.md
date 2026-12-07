@@ -41,12 +41,34 @@ working unchanged.
 | `RABBITMQ_MIRROR_QUEUE` | Name of QueueHunter's capture queue (default `queuehunter-capture`). |
 | `RABBITMQ_DLX`, `RABBITMQ_DLQ` | Dead-letter exchange and queue for capture messages QueueHunter cannot store. |
 | `RABBITMQ_PREFETCH_COUNT` | Unacknowledged capture messages per consumer (default 10). |
+| `RABBITMQ_CAPTURE_MAX_MB` | Size limit of a newly created capture queue in MiB (default 1024; `0` = no limit). Past it the oldest copies are dropped. |
+| `RABBITMQ_CAPTURE_EXPIRES_HOURS` | RabbitMQ deletes the capture queue after it has been unused this long (default 168 = 7 days; `0` = never). |
 | `DB_RETRY_ATTEMPTS`, `DB_RETRY_DELAY_SECONDS` | Retries when writing to the local database. |
 
 The broker account needs configure, write and read permissions on QueueHunter's own capture
-queue, DLX and DLQ, and read permission on the capture exchange (to bind the capture queue). The capture queue is
-durable, so it keeps collecting copies while QueueHunter is stopped; delete it in RabbitMQ when
-you uninstall QueueHunter.
+queue, DLX and DLQ, and read permission on the capture exchange (to bind the capture queue).
+
+### Capture queue limits
+
+The capture queue is durable, so it keeps collecting copies while QueueHunter does not consume
+them (stopped, removed, or no valid license). Two limits keep it from filling your broker:
+
+- **Size:** at `RABBITMQ_CAPTURE_MAX_MB` the oldest copies are dropped (`x-overflow: drop-head`).
+  Your publishers are never refused or nacked because of QueueHunter, and dropped copies are not
+  dead-lettered into another queue.
+- **Idle expiry:** after `RABBITMQ_CAPTURE_EXPIRES_HOURS` without a QueueHunter consumer, RabbitMQ
+  deletes the queue (`x-expires`). QueueHunter creates it again when it starts. Copies that
+  arrived while it was stopped are kept only until then.
+
+The limits apply to every capture queue, and each one counts separately. They are set when
+QueueHunter creates the queue. A capture queue created by an earlier version (or with other
+limits) is used unchanged; the log and the RabbitMQ health panel then warn that it may have no
+limit. To apply the limits, delete the queue once in RabbitMQ while QueueHunter runs, for
+example `rabbitmqctl delete_queue queuehunter-capture`; QueueHunter recreates it within seconds.
+Copies still waiting in it are lost; captured messages already in QueueHunter stay.
+
+When you uninstall QueueHunter, delete its capture queue, DLQ and DLX in RabbitMQ; otherwise the
+capture queue removes itself after the idle expiry.
 
 ## Kafka
 

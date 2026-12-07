@@ -1,5 +1,5 @@
 services:
   api:
-    image: queuehunter-api:qh-5d187039268e-free-own
+    image: queuehunter-api:qh-77551fe0aa0e-free-own
   frontend:
-    image: queuehunter-web:qh-5d187039268e
+    image: queuehunter-web:qh-77551fe0aa0e

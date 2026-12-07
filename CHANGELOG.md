@@ -3,6 +3,18 @@
 Only versions published in this repository are listed. Each entry links to its GitHub release,
 which contains the package, its checksum and the software bill of materials.
 
+## [0.1.40](https://github.com/herbalydigital/queuehunter-free/releases/tag/v0.1.40) — 2026-12-07
+
+- The RabbitMQ capture queue is now limited by default. A newly created capture queue drops its oldest
+  copies past 1 GiB (`RABBITMQ_CAPTURE_MAX_MB`), and RabbitMQ deletes it after 7 days without QueueHunter
+  consuming (`RABBITMQ_CAPTURE_EXPIRES_HOURS`), so a stopped or removed QueueHunter no longer fills your
+  broker. Your publishers are never refused or nacked because of these limits.
+- Existing installations: a capture queue created by an earlier version keeps working unchanged and has no
+  limits; the log and the RabbitMQ health panel warn about it. Delete it once in RabbitMQ while QueueHunter
+  runs to apply the limits ([capture queue limits](docs/CONFIGURATION.md#capture-queue-limits)).
+- If the capture queue is deleted while QueueHunter runs, QueueHunter now recreates it and keeps capturing.
+- Kafka capture is unchanged. Upgrades keep your existing settings and captured messages.
+
 ## [0.1.38](https://github.com/herbalydigital/queuehunter-free/releases/tag/v0.1.38) — 2026-12-05
 
 - Security (high): `cross-spawn` 7.1.1 in the web build (GHSA-w3gc-668g-rf8f).
