@@ -2,6 +2,8 @@
 
 Copyright © 2026 Herbály Gábor e.v. (QueueHunter). All rights reserved.
 
+Version: 8 December 2026.
+
 **Language.** This English text is a courtesy translation. The Hungarian version,
 [LICENSE.hu.md](LICENSE.hu.md), is the governing text; if the two differ, the Hungarian version
 prevails.
@@ -23,13 +25,16 @@ it, do not download, install or use the software.
 ## 2. License grant
 
 The Licensor grants you a free of charge, non-exclusive, non-transferable, non-sublicensable
-license, for the trial period, to:
+license, for as long as your Free license key is valid, to:
 
 - install the Software on **one installation**, and
 - use it for evaluation and for your own internal purposes, including internal business use.
 
-Use requires a valid trial license key issued through https://queuehunter.com/. The trial period is stated
-when the key is issued (currently 30 days). The software is licensed, not sold.
+Use requires a valid Free license key issued through https://queuehunter.com/. A key is valid for one year
+from issue. You can renew it free of charge, one year at a time, by confirming a renewal request
+sent to the email address linked to the key; renewal opens 30 days before the expiry date and
+stays open for one year after it. The expiry date is stated when the key is issued and shown in
+the Software. The software is licensed, not sold.
 
 ## 3. Scope of QueueHunter Free
 
@@ -62,8 +67,8 @@ a random one-time value. It does not send message contents, broker names or usag
 messages are stored only in your environment; you are responsible for having the right to access
 and process them, and for securing the server, its backups and its network access.
 
-How the Licensor processes the personal data used to request a trial key is described in the
-[Privacy Policy](https://queuehunter.com/legal/privacy.en.html).
+How the Licensor processes the personal data used to request and renew a Free license key is
+described in the [Privacy Policy](https://queuehunter.com/legal/privacy.en.html).
 
 ## 6. Updates, support and security
 
@@ -82,11 +87,11 @@ have under those licenses.
 
 ## 8. Term and termination
 
-This license ends automatically when the trial period ends. It also ends if you materially
-breach it; where the breach can be remedied, the Licensor will first notify you and allow a
-reasonable time to cure it. The Licensor may suspend a license key for misuse or a security risk.
-When the license ends you must stop using the Software and remove or disable it. Sections 4, 7,
-9, 10 and 11 survive termination.
+This license ends automatically when your Free license key expires without renewal. It also ends
+if you materially breach it; where the breach can be remedied, the Licensor will first notify you
+and allow a reasonable time to cure it. The Licensor may suspend a license key for misuse or a
+security risk. When the license ends you must stop using the Software and remove or disable it.
+Sections 4, 7, 9, 10 and 11 survive termination.
 
 ## 9. No warranty
 

@@ -6,16 +6,17 @@ QueueHunter is a message debugging tool for development, staging and production.
 It captures messages from RabbitMQ and Kafka into a local database and gives you a web UI to
 search them, inspect payloads and headers, and follow a message's recent history.
 
-**Website and free trial key:** [queuehunter.com](https://queuehunter.com/)
+**Website and Free license key:** [queuehunter.com](https://queuehunter.com/)
 
-> QueueHunter Free is a **30-day evaluation** of the self-hosted product. It needs a free trial
+> QueueHunter Free is the free, read-only edition of the self-hosted product. It needs a Free
 > license key, which you request with your email address on [queuehunter.com](https://queuehunter.com/#pricing).
-> No payment details are needed.
+> The key is valid for one year and can be renewed by email at no cost. No payment details are needed.
 
 ## What you get
 
-| | QueueHunter Free (30-day trial) |
+| | QueueHunter Free |
 |---|---|
+| License | Free, valid for one year, renewable by email |
 | Deployment | Self-hosted, Docker Compose, your own server |
 | RabbitMQ and Kafka capture, search and inspection | ✓ |
 | Recent message history | ✓ last 24 hours, up to 5 events per message |
@@ -23,7 +24,7 @@ search them, inspect payloads and headers, and follow a message's recent history
 | Full message history and related messages | — |
 | Kafka consumer-group lag and RabbitMQ queue/consumer health | — |
 
-The trial is read-only: QueueHunter never publishes, edits or removes messages on your brokers in
+QueueHunter Free is read-only: it never publishes, edits or removes messages on your brokers in
 this edition. It reads RabbitMQ through a separate capture queue, and Kafka with its own consumer group
 without committing offsets.
 
@@ -32,12 +33,12 @@ without committing offsets.
 Requirements: Linux x86-64, Docker Engine with Docker Compose v2, outbound HTTPS for license
 validation and network access to your brokers. See [system requirements](docs/SYSTEM-REQUIREMENTS.md).
 
-1. **Get a trial license key** on [queuehunter.com](https://queuehunter.com/#pricing).
-2. **Download** `queuehunter-free-0.1.40.tar.gz` and its `.sha256` from the
+1. **Get a Free license key** on [queuehunter.com](https://queuehunter.com/#pricing).
+2. **Download** `queuehunter-free-0.1.41.tar.gz` and its `.sha256` from the
    [latest release](https://github.com/herbalydigital/queuehunter-free/releases/latest), then verify and extract it:
    ```sh
-   sha256sum -c queuehunter-free-0.1.40.tar.gz.sha256
-   mkdir -p /opt/queuehunter && tar -xzf queuehunter-free-0.1.40.tar.gz -C /opt/queuehunter
+   sha256sum -c queuehunter-free-0.1.41.tar.gz.sha256
+   mkdir -p /opt/queuehunter && tar -xzf queuehunter-free-0.1.41.tar.gz -C /opt/queuehunter
    cd /opt/queuehunter
    ```
 3. **Create your private configuration** (the first run only creates `.env` and stops):

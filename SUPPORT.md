@@ -22,4 +22,4 @@ License keys, passwords, tokens, broker URLs with credentials, private keys, `.e
 company-confidential or personal data, and production message contents — in text, logs or
 screenshots. Replace them with placeholders.
 
-Support for the Free trial is best effort, through the issue tracker.
+Support for QueueHunter Free is best effort, through the issue tracker.

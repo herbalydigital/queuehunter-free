@@ -8,7 +8,7 @@ Start with `docker compose -p queuehunter-onprem -f compose.prebuilt.yaml ps` an
 | `sha256sum` reports `FAILED` | Incomplete or modified download. Download the package again. |
 | `Set LICENSE_KEY in your private .env` | `LICENSE_KEY` is empty or commented out in `.env`. |
 | `Existing installation: use install.sh` | `setup.sh` found a running installation; run `./install.sh` instead. |
-| License status `invalid` or `inactive` | Wrong key, or the 30-day trial has ended. Check the key; request help via the website. |
+| License status `invalid` or `inactive` | Wrong key, or the Free license has expired. Check the key, or renew it on the [renewal page](https://queuehunter.com/free-renew.html). |
 | License status `offline_grace` or `unavailable` | No outbound HTTPS to `queuehunter.com`. Allow it, or behind a mandatory proxy set `HTTPS_PROXY` (and `NO_PROXY` for local addresses) in `.env` and run `./install.sh` again. 0.1.28 ignores `HTTPS_PROXY`: upgrade to 0.1.29 or later. |
 | License status `unconfigured` | `LICENSE_KEY` is missing from the running container's environment; set it and run `up -d`. |
 | Web UI does not load | Check `PORT`, the host firewall, and that `frontend` is healthy. |

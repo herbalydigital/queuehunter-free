@@ -2,6 +2,8 @@
 
 Copyright © 2026 Herbály Gábor e.v. (QueueHunter). Minden jog fenntartva.
 
+Változat: 2026. december 8.
+
 **Nyelv.** Ez a magyar változat az irányadó szöveg. Az angol változat
 ([LICENSE.md](LICENSE.md)) tájékoztató fordítás; eltérés esetén a magyar változat az irányadó.
 
@@ -21,16 +23,19 @@ töltse le, ne telepítse és ne használja a szoftvert.
 
 ## 2. Felhasználási jog
 
-A Licencadó a próbaidőszak tartamára ingyenes, nem kizárólagos, át nem ruházható és tovább nem
-engedélyezhető felhasználási jogot ad arra, hogy
+A Licencadó a Free licenckulcs érvényességének tartamára ingyenes, nem kizárólagos, át nem
+ruházható és tovább nem engedélyezhető felhasználási jogot ad arra, hogy
 
 - a Szoftvert **egy telepítésben** telepítse, és
 - kipróbálás céljára, illetve saját belső céljaira – ideértve a belső üzleti felhasználást –
   használja.
 
-A használathoz a https://queuehunter.com/ oldalon kiadott érvényes próbalicenckulcs szükséges. A
-próbaidőszak hosszát a kulcs kiadásakor közöljük (jelenleg 30 nap). A Szoftvert nem eladjuk,
-hanem felhasználási jogot adunk hozzá.
+A használathoz a https://queuehunter.com/ oldalon kiadott érvényes Free licenckulcs szükséges. A kulcs a
+kiadásától számított egy évig érvényes. Díjmentesen, egyszerre egy-egy évre megújítható a kulcshoz
+tartozó e-mail-címre küldött megújítási kérés megerősítésével; a megújítás a lejárat előtt 30
+nappal nyílik meg, és a lejárat után még egy évig elérhető. A lejárat napját a kulcs kiadásakor
+közöljük, és a Szoftver is megjeleníti. A Szoftvert nem eladjuk, hanem felhasználási jogot adunk
+hozzá.
 
 ## 3. A QueueHunter Free terjedelme
 
@@ -65,7 +70,7 @@ nem. A rögzített üzenetek kizárólag az Ön környezetében tárolódnak; Ö
 jogosult hozzáférni és kezelni őket, valamint a szerver, a mentések és a hálózati hozzáférés
 védelméért.
 
-A próbakulcs igényléséhez használt személyes adatok kezelését az
+A Free licenckulcs igényléséhez és megújításához használt személyes adatok kezelését az
 [Adatkezelési tájékoztató](https://queuehunter.com/legal/privacy.en.html) írja le (jelenleg angol nyelven).
 
 ## 6. Frissítések, támogatás és biztonság
@@ -85,10 +90,10 @@ licencekből eredő jogait.
 
 ## 8. Időtartam és megszűnés
 
-Ez a licenc a próbaidőszak végén automatikusan megszűnik. Megszűnik akkor is, ha Ön lényegesen
-megszegi; ha a szegés orvosolható, a Licencadó előbb értesít, és észszerű határidőt ad az
-orvoslásra. A Licencadó visszaélés vagy biztonsági kockázat esetén felfüggesztheti a
-licenckulcsot. A megszűnéskor be kell fejeznie a Szoftver használatát, és el kell távolítania
+Ez a licenc automatikusan megszűnik, ha a Free licenckulcs megújítás nélkül lejár. Megszűnik akkor
+is, ha Ön lényegesen megszegi; ha a szegés orvosolható, a Licencadó előbb értesít, és észszerű
+határidőt ad az orvoslásra. A Licencadó visszaélés vagy biztonsági kockázat esetén felfüggesztheti
+a licenckulcsot. A megszűnéskor be kell fejeznie a Szoftver használatát, és el kell távolítania
 vagy le kell tiltania. A 4., 7., 9., 10. és 11. pont a megszűnés után is hatályos marad.
 
 ## 9. Szavatosság kizárása

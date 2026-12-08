@@ -26,4 +26,4 @@ the server, its backups and the web port accordingly, and remove data you no lon
   produces messages.
 
 See the [Privacy Policy](https://queuehunter.com/legal/privacy.en.html) for how we handle the email address
-you use to request a trial key.
+you use to request and renew a Free license key.

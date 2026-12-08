@@ -13,7 +13,7 @@ Keep `.env` at mode 600, out of version control and out of support requests.
 
 | Setting | Default | Meaning |
 |---|---|---|
-| `LICENSE_KEY` | — | Your trial license key. Required. |
+| `LICENSE_KEY` | — | Your Free license key. Required. |
 | `PORT` | `5173` | Host port (optionally `address:port`) of the web UI. |
 | `POLL_INTERVAL_SECONDS` | `2` | How often the UI refreshes (1–300). |
 | `CORS_ORIGINS` | `http://localhost:5173` | Extra browser origins allowed to call the API, comma separated. |

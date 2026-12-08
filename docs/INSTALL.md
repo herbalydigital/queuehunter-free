@@ -1,23 +1,23 @@
 # Installation
 
-This guide installs QueueHunter Free 0.1.40 on one Linux server with Docker Compose.
+This guide installs QueueHunter Free 0.1.41 on one Linux server with Docker Compose.
 
 ## 1. Prepare
 
 - Check the [system requirements](SYSTEM-REQUIREMENTS.md).
-- Request a free trial license key on [queuehunter.com](https://queuehunter.com/#pricing).
+- Request a Free license key on [queuehunter.com](https://queuehunter.com/#pricing).
 - Collect the connection details of the broker(s) you want to observe (see
   [configuration](CONFIGURATION.md)). Use a dedicated, least-privilege broker account.
 
 ## 2. Download and verify
 
-Download `queuehunter-free-0.1.40.tar.gz` and `queuehunter-free-0.1.40.tar.gz.sha256` from the
+Download `queuehunter-free-0.1.41.tar.gz` and `queuehunter-free-0.1.41.tar.gz.sha256` from the
 [latest release](https://github.com/herbalydigital/queuehunter-free/releases/latest) into the same directory:
 
 ```sh
-sha256sum -c queuehunter-free-0.1.40.tar.gz.sha256
+sha256sum -c queuehunter-free-0.1.41.tar.gz.sha256
 sudo mkdir -p /opt/queuehunter
-sudo tar -xzf queuehunter-free-0.1.40.tar.gz -C /opt/queuehunter
+sudo tar -xzf queuehunter-free-0.1.41.tar.gz -C /opt/queuehunter
 cd /opt/queuehunter
 ```
 
@@ -35,7 +35,7 @@ overwrites an existing `.env`.
 
 Edit `.env`:
 
-- `LICENSE_KEY` — your trial key (required);
+- `LICENSE_KEY` — your Free license key (required);
 - RabbitMQ and/or Kafka settings — see [configuration](CONFIGURATION.md);
 - set `RABBITMQ_ENABLED=false` or `KAFKA_ENABLED=false` for a broker you do not use.
 

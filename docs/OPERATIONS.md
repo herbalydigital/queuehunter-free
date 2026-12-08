@@ -23,8 +23,11 @@ Both containers have Docker health checks; the web container starts after the AP
 
 The API validates the license at start and then once a day. If the license service is
 temporarily unreachable, QueueHunter keeps working for up to 3 days after the last successful
-check. The trial ends 30 days after the key was issued; afterwards the UI shows the license as
-expired and stops showing messages.
+check. A Free license key is valid for one year. From 30 days before it expires the UI shows a
+notice with a link to the [renewal page](https://queuehunter.com/free-renew.html), and you receive a reminder email 10 days and 1 day
+before. Renewal is free and keeps the same key; the installation picks up the new expiry date at its
+next daily license check, or at once when you restart the API. An expired key shows the license as
+expired and stops showing messages until it is renewed.
 
 ## Uninstall
 

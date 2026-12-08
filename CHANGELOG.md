@@ -3,6 +3,17 @@
 Only versions published in this repository are listed. Each entry links to its GitHub release,
 which contains the package, its checksum and the software bill of materials.
 
+## [0.1.41](https://github.com/herbalydigital/queuehunter-free/releases/tag/v0.1.41) — 2026-12-08
+
+- QueueHunter Free is now an annual license instead of a 30-day trial. A new key is valid for one year and
+  can be renewed by email at no cost, one year at a time, on the [renewal page](https://queuehunter.com/free-renew.html). An existing key
+  can be renewed there too. The license text ([LICENSE.hu.md](LICENSE.hu.md), English translation
+  [LICENSE.md](LICENSE.md)) changed accordingly.
+- From 30 days before the key expires, the dashboard shows the expiry date with a link to the renewal page.
+  The header badge reads "FREE · READ ONLY".
+- Messages that said "Free trial" now say "QueueHunter Free". Nothing else changes; upgrades keep your
+  settings and captured messages.
+
 ## [0.1.40](https://github.com/herbalydigital/queuehunter-free/releases/tag/v0.1.40) — 2026-12-07
 
 - The RabbitMQ capture queue is now limited by default. A newly created capture queue drops its oldest

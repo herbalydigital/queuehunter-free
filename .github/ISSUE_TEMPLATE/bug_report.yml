@@ -13,7 +13,7 @@ body:
     attributes:
       label: QueueHunter version
       description: From the release name or `docker compose -f compose.prebuilt.yaml images`.
-      placeholder: "0.1.40"
+      placeholder: "0.1.41"
     validations:
       required: true
   - type: dropdown
