@@ -3,6 +3,18 @@
 Only versions published in this repository are listed. Each entry links to its GitHub release,
 which contains the package, its checksum and the software bill of materials.
 
+## [0.1.43](https://github.com/herbalydigital/queuehunter-free/releases/tag/v0.1.43) — 2026-12-10
+
+- Search runs on the server instead of over the newest 100 messages in the browser. It matches the message
+  ID, queue, body, correlation ID, trace ID and headers of every message captured in the last seven days.
+  "Load older messages" fetches the next page of results.
+- MassTransit: QueueHunter recognises the MassTransit envelope. The trace ID comes from `MT-Activity-Id`,
+  the correlation ID from the `CorrelationId` header and the conversation ID from the `ConversationId` header
+  or the envelope; the message type is shown as the event label.
+- Fix: messages published by .NET RabbitMQ clients, MassTransit included, lost their headers and AMQP
+  properties in the message details ("metadata incomplete"). Messages captured from now on keep them.
+- No configuration changes are needed. Upgrades keep your settings and captured messages.
+
 ## [0.1.41](https://github.com/herbalydigital/queuehunter-free/releases/tag/v0.1.41) — 2026-12-08
 
 - QueueHunter Free is now an annual license instead of a 30-day trial. A new key is valid for one year and
