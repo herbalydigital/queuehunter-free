@@ -3,6 +3,14 @@
 Only versions published in this repository are listed. Each entry links to its GitHub release,
 which contains the package, its checksum and the software bill of materials.
 
+## [0.1.44](https://github.com/herbalydigital/queuehunter-free/releases/tag/v0.1.44) — 2026-12-11
+
+- License checks now go only to the QueueHunter license service. The code for the earlier third-party license
+  provider has been removed from the application. Installations on 0.1.28 or later keep their license; no new
+  activation is needed.
+- `KEYGEN_ACCOUNT_ID` and `KEYGEN_ENVIRONMENT` lines left in `.env` are ignored. You can delete them or leave them.
+- No other configuration changes are needed. Upgrades keep your settings and captured messages.
+
 ## [0.1.43](https://github.com/herbalydigital/queuehunter-free/releases/tag/v0.1.43) — 2026-12-10
 
 - Search runs on the server instead of over the newest 100 messages in the browser. It matches the message
