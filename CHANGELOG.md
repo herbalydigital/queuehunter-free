@@ -3,6 +3,17 @@
 Only versions published in this repository are listed. Each entry links to its GitHub release,
 which contains the package, its checksum and the software bill of materials.
 
+## [0.1.48](https://github.com/herbalydigital/queuehunter-free/releases/tag/v0.1.48) — 2026-12-12
+
+- Kafka: a tombstone (a record with a key and no value, for example from a compacted topic or a change-data-capture
+  connector) no longer stops capture on its partition. It is stored as a message marked as a tombstone, with its
+  topic, partition, offset and key. A key over the metadata limit (256 KiB) is stored as its size and SHA-256.
+- Kafka: when only the offset commit fails after a record was saved, the record is no longer stored a second time.
+  A record read again after a rebalance, a partition loss or a restart can still be stored twice (Kafka
+  at-least-once delivery).
+- No configuration changes are needed. Upgrades keep your settings and captured messages, including messages
+  stored twice before this release.
+
 ## [0.1.44](https://github.com/herbalydigital/queuehunter-free/releases/tag/v0.1.44) — 2026-12-11
 
 - License checks now go only to the QueueHunter license service. The code for the earlier third-party license
