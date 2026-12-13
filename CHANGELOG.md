@@ -3,6 +3,18 @@
 Only versions published in this repository are listed. Each entry links to its GitHub release,
 which contains the package, its checksum and the software bill of materials.
 
+## [0.1.50](https://github.com/herbalydigital/queuehunter-free/releases/tag/v0.1.50) — 2026-12-13
+
+- Kafka: when a topic is deleted and created again, a quarantined record at the same partition and offset as an
+  earlier quarantined record is no longer lost. Both records are kept and can be found. A record that is read again
+  is still stored once.
+- Message list: with older pages loaded, more than one page of new matching messages between two refreshes no
+  longer leaves a gap in the list. The messages in between are loaded. After a burst of more than ten pages, the
+  Load older button reaches the rest.
+- Also contains the fix of 0.1.49, which was not published here separately.
+- No configuration changes are needed. Upgrades keep your settings and captured messages. This release changes how
+  quarantined records are stored: to go back to an earlier version, restore the backup you took before upgrading.
+
 ## [0.1.48](https://github.com/herbalydigital/queuehunter-free/releases/tag/v0.1.48) — 2026-12-12
 
 - Kafka: a tombstone (a record with a key and no value, for example from a compacted topic or a change-data-capture
