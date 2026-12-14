@@ -3,6 +3,20 @@
 Only versions published in this repository are listed. Each entry links to its GitHub release,
 which contains the package, its checksum and the software bill of materials.
 
+## [0.1.52](https://github.com/herbalydigital/queuehunter-free/releases/tag/v0.1.52) — 2026-12-14
+
+- RabbitMQ: when the acknowledgement to the broker fails after a message was saved, the message is no longer saved a
+  second time. The failure is logged as an acknowledgement failure, not as a database error. Only a failed save is
+  retried.
+- Message list: when a search reaches its time limit and returns only part of the newest messages, the messages
+  between that part and the rows already loaded are no longer skipped. They are still offered for loading.
+- The RabbitMQ fix was released as 0.1.51, which was not published here separately.
+- Upgrade: `install.sh` now stops the API and backs up its data volumes into `backup-<time>/` in the package
+  directory before the new version starts. If the backup fails, the previous version keeps running. Set
+  `QH_BACKUP=0` to skip it if you made your own backup. `docs/UPGRADE.md` describes restoring this backup when you
+  roll back past a data-format change.
+- No configuration changes are needed. Upgrades keep your settings and captured messages.
+
 ## [0.1.50](https://github.com/herbalydigital/queuehunter-free/releases/tag/v0.1.50) — 2026-12-13
 
 - Kafka: when a topic is deleted and created again, a quarantined record at the same partition and offset as an
