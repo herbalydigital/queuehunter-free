@@ -1,100 +1,52 @@
-# Configuration
+## Environment settings
 
-All settings live in the private `.env` file next to `compose.prebuilt.yaml`. After a change,
-apply it with:
+The installer uses the sample assigned to your selected profile. The defaults column below shows the value in that sample. Blank entries usually require a value only when their broker or sign-in provider is enabled. Keep credentials and key files private. A sample path inside the container is relative to the mount described in `certs/README.md`.
 
-```sh
-docker compose -p queuehunter-onprem -f compose.prebuilt.yaml up -d
-```
+| Variable | Required | Default | Purpose | Example |
+| --- | --- | --- | --- | --- |
+| `APP_ENV` | Keep default | `production` | Runtime mode for the API | `production` |
+| `API_PORT` | Keep default | `8000` | Internal API listener. Compose uses 8000 | `8000` |
+| `PORT` | Optional | `5173` | Published UI port, optionally with a local bind address | `127.0.0.1:5173` |
+| `QUEUEHUNTER_ALLOWED_HOSTS` | For external hostnames | `localhost,127.0.0.1` | Host header allowlist without scheme or port | `queuehunter.example.com` |
+| `POLL_INTERVAL_SECONDS` | Optional | `2` | Interval between source health polls | `15` |
+| `CORS_ORIGINS` | For an external browser origin | `http://localhost:5173` | Browser origins allowed to call the API | `https://queuehunter.example.com` |
+| `QUEUEHUNTER_DB_PATH` | Keep default | `./data/messages.db` | Message database path within the API container | `/var/lib/queuehunter/messages.db` |
+| `LICENSE_KEY` | Yes | (blank) | Key supplied by QueueHunter | `<license-key>` |
+| `LICENSE_DATA_DIR` | Keep default | `./data` | Persistent license and state directory | `/var/lib/queuehunter` |
+| `RABBITMQ_URL` | For RabbitMQ | (blank) | AMQP connection URI including the encoded virtual host | `amqps://<user>:<password>@rabbit.example.com:5671/%2F` |
+| `RABBITMQ_SOURCE_QUEUE` | For one RabbitMQ source | (blank) | Queue selected for inspection | `orders.dead-letter` |
+| `RABBITMQ_DECLARE_SOURCE_QUEUE` | Optional | `false` | Allows QueueHunter to declare a missing source queue | `false` |
+| `RABBITMQ_MIRROR_QUEUE` | Optional | `queuehunter-capture` | Name of the queue used for mirrored capture | `queuehunter-capture` |
+| `RABBITMQ_CAPTURE_EXCHANGE` | Optional | `customer-existing-exchange` | Exchange feeding the capture queue | `orders.events` |
+| `RABBITMQ_CAPTURE_EXCHANGE_TYPE` | Optional | `fanout` | Type of the existing exchange used for capture | `topic` |
+| `RABBITMQ_CAPTURE_ROUTING_KEY` | Optional | (blank) | Routing key or pattern for the capture binding | `orders.#` |
+| `RABBITMQ_DLX` | Optional | `queuehunter.capture.dlx` | Dead-letter exchange for the capture configuration | `orders.dlx` |
+| `RABBITMQ_DLQ` | Optional | `queuehunter-capture-dlq` | Queue used with the dead-letter configuration | `orders.dlq` |
+| `RABBITMQ_PREFETCH_COUNT` | Optional | `10` | Maximum unacknowledged deliveries per consumer | `50` |
+| `DB_RETRY_ATTEMPTS` | Optional | `3` | Number of retry attempts on transient database writes | `5` |
+| `DB_RETRY_DELAY_SECONDS` | Optional | `1` | Delay between database write retries | `0.2` |
+| `KAFKA_BOOTSTRAP_SERVERS` | For Kafka | (blank) | Comma-separated bootstrap host and port pairs | `kafka.example.com:9092` |
+| `KAFKA_TOPIC` | For one Kafka source | (blank) | Topic to capture | `orders.events` |
+| `KAFKA_GROUP_ID` | Optional | (blank) | Dedicated consumer group for QueueHunter | `queuehunter-inspect` |
+| `KAFKA_SECURITY_PROTOCOL` | With TLS or SASL | `PLAINTEXT` | Security protocol accepted by the listener | `SASL_SSL` |
+| `KAFKA_SASL_MECHANISM` | With SASL | (blank) | Broker-supported SASL mechanism | `SCRAM-SHA-256` |
+| `KAFKA_SASL_USERNAME` | With password-based SASL | (blank) | Kafka principal | `queuehunter-reader` |
+| `KAFKA_SASL_PASSWORD` | With password-based SASL | (blank) | Kafka principal password | `<broker-password>` |
+| `KAFKA_SSL_CA_LOCATION` | With private broker CA | (blank) | Path of the Kafka CA bundle inside the API container | `/run/certs/kafka-ca.pem` |
+| `RABBITMQ_ENABLED` | For RabbitMQ | `true` | Enable RabbitMQ capture | `true` |
+| `KAFKA_ENABLED` | For Kafka | `true` | Enable Kafka capture | `true` |
+| `RABBITMQ_DOCKER_URL` | Optional | (blank) | Override for the RabbitMQ URI as seen from Compose | `amqp://<user>:<password>@rabbit.example.com:5672/%2F` |
+| `KAFKA_DOCKER_BOOTSTRAP_SERVERS` | Optional | (blank) | Alternate bootstrap list inside Compose | `kafka.example.com:9092` |
+| `RABBITMQ_CAPTURE_MAX_MB` | Optional | `1024` | Disk cap per capture queue in MiB. Zero disables the limit | `1024` |
+| `RABBITMQ_CAPTURE_EXPIRES_HOURS` | Optional | `168` | Idle lifetime of an unused capture queue in hours. Zero disables expiry | `168` |
 
-Keep `.env` at mode 600, out of version control and out of support requests.
+## Apache Kafka
 
-## General
+QueueHunter staging coverage includes Kafka 3.7 and 3.9.1. Test against the broker and security protocol you intend to use before promoting a new configuration.
 
-| Setting | Default | Meaning |
-|---|---|---|
-| `LICENSE_KEY` | — | Your Free license key. Required. |
-| `PORT` | `5173` | Host port (optionally `address:port`) of the web UI. |
-| `POLL_INTERVAL_SECONDS` | `2` | How often the UI refreshes (1–300). |
-| `CORS_ORIGINS` | `http://localhost:5173` | Extra browser origins allowed to call the API, comma separated. |
-| `MAX_PAYLOAD_SIZE_MB` | `10` | Optional, not in the example: request size limit of the web proxy (1–1024). |
+1. Get the broker bootstrap addresses, network access and trust roots from your Kafka administrator. Set `KAFKA_ENABLED=true` and list the bootstrap addresses in `KAFKA_BOOTSTRAP_SERVERS`. Set broker retention on the broker and choose a separate storage retention policy in QueueHunter. Check that every hostname advertised by Kafka can be resolved and reached from the QueueHunter API container.
+2. Select a topic with `KAFKA_TOPIC` or use `KAFKA_TOPICS` when your edition exposes it. Assign QueueHunter its own group with `KAFKA_GROUP_ID` or leave the setting empty for a dedicated generated group. Keep your capture isolated and never reuse an application's consumer group.
+3. For an encrypted connection use `KAFKA_SECURITY_PROTOCOL=SSL`, or `SASL_SSL` with `KAFKA_SASL_MECHANISM`, `KAFKA_SASL_USERNAME` and `KAFKA_SASL_PASSWORD`. For example, choose `SCRAM-SHA-256` only when your broker is configured for it, put `queuehunter-reader` in the username field and set the password from your secret store. Place the CA under `certs/` and use the CA field named in the environment table. PLAINTEXT is appropriate only for a trusted test network.
+4. Allow the principal to read and describe the topic and read its own consumer group. If you enable replay, grant write on the designated destination. Send one synthetic message and confirm it is visible in QueueHunter. Apache Kafka's `kafka-consumer-groups.sh --bootstrap-server kafka.example.com:9092 --describe --group queuehunter-capture --command-config client.properties` shows broker-reported lag when that group has committed offsets. Lag is the difference between the partition's latest offset and the group's committed offset. QueueHunter's capture may leave offsets uncommitted, so use its source status and message counts to verify capture.
 
-`API_PORT`, `QUEUEHUNTER_DB_PATH` and `LICENSE_DATA_DIR` are fixed by the Compose file to the
-container's data volume; changing them in `.env` has no effect.
-
-## RabbitMQ
-
-QueueHunter never consumes from your queues. It binds its own **capture queue** to an existing
-exchange, so it receives a copy of each message routed by that exchange while your consumers keep
-working unchanged.
-
-| Setting | Meaning |
-|---|---|
-| `RABBITMQ_ENABLED` | `false` disables RabbitMQ capture. |
-| `RABBITMQ_URL` | `amqp://` or `amqps://` URL of the broker, including the account. |
-| `RABBITMQ_DOCKER_URL` | Optional URL used from inside the container, if it differs (for a broker on the same host use `host.docker.internal`). |
-| `RABBITMQ_SOURCE_QUEUE` | The queue you want to observe. It must exist; it is only checked, never bound or consumed. |
-| `RABBITMQ_DECLARE_SOURCE_QUEUE` | Keep `false`. `true` only for an isolated test broker. |
-| `RABBITMQ_CAPTURE_EXCHANGE` | The **existing** exchange that routes to your source queue. It is checked passively and never created or changed. |
-| `RABBITMQ_CAPTURE_EXCHANGE_TYPE` | Type of that exchange (`fanout`, `direct`, `topic`). |
-| `RABBITMQ_CAPTURE_ROUTING_KEY` | Binding key for the capture queue (for direct/topic exchanges use the same key as your source queue's binding). |
-| `RABBITMQ_MIRROR_QUEUE` | Name of QueueHunter's capture queue (default `queuehunter-capture`). |
-| `RABBITMQ_DLX`, `RABBITMQ_DLQ` | Dead-letter exchange and queue for capture messages QueueHunter cannot store. |
-| `RABBITMQ_PREFETCH_COUNT` | Unacknowledged capture messages per consumer (default 10). |
-| `RABBITMQ_CAPTURE_MAX_MB` | Size limit of a newly created capture queue in MiB (default 1024; `0` = no limit). Past it the oldest copies are dropped. |
-| `RABBITMQ_CAPTURE_EXPIRES_HOURS` | RabbitMQ deletes the capture queue after it has been unused this long (default 168 = 7 days; `0` = never). |
-| `DB_RETRY_ATTEMPTS`, `DB_RETRY_DELAY_SECONDS` | Retries when writing to the local database. |
-
-The broker account needs configure, write and read permissions on QueueHunter's own capture
-queue, DLX and DLQ, and read permission on the capture exchange (to bind the capture queue).
-
-### Capture queue limits
-
-The capture queue is durable, so it keeps collecting copies while QueueHunter does not consume
-them (stopped, removed, or no valid license). Two limits keep it from filling your broker:
-
-- **Size:** at `RABBITMQ_CAPTURE_MAX_MB` the oldest copies are dropped (`x-overflow: drop-head`).
-  Your publishers are never refused or nacked because of QueueHunter, and dropped copies are not
-  dead-lettered into another queue.
-- **Idle expiry:** after `RABBITMQ_CAPTURE_EXPIRES_HOURS` without a QueueHunter consumer, RabbitMQ
-  deletes the queue (`x-expires`). QueueHunter creates it again when it starts. Copies that
-  arrived while it was stopped are kept only until then.
-
-The limits apply to every capture queue, and each one counts separately. They are set when
-QueueHunter creates the queue. A capture queue created by an earlier version (or with other
-limits) is used unchanged; the log and the RabbitMQ health panel then warn that it may have no
-limit. To apply the limits, delete the queue once in RabbitMQ while QueueHunter runs, for
-example `rabbitmqctl delete_queue queuehunter-capture`; QueueHunter recreates it within seconds.
-Copies still waiting in it are lost; captured messages already in QueueHunter stay.
-
-When you uninstall QueueHunter, delete its capture queue, DLQ and DLX in RabbitMQ; otherwise the
-capture queue removes itself after the idle expiry.
-
-## Kafka
-
-QueueHunter subscribes to one topic as an **independent consumer group** and never commits
-offsets, so it does not affect your applications' consumer groups. It starts from the newest
-messages (`latest`).
-
-| Setting | Meaning |
-|---|---|
-| `KAFKA_ENABLED` | `false` disables Kafka capture. |
-| `KAFKA_BOOTSTRAP_SERVERS` | `host:port` list of the brokers. |
-| `KAFKA_DOCKER_BOOTSTRAP_SERVERS` | Optional bootstrap list used from inside the container. |
-| `KAFKA_TOPIC` | Topic to capture. |
-| `KAFKA_GROUP_ID` | QueueHunter's **own** consumer group. Leave empty to use `queuehunter-<installation id>`. |
-| `KAFKA_SECURITY_PROTOCOL` | `PLAINTEXT`, `SSL`, `SASL_PLAINTEXT` or `SASL_SSL`. |
-| `KAFKA_SASL_MECHANISM` | For example `PLAIN`, `SCRAM-SHA-256`, `SCRAM-SHA-512`. |
-| `KAFKA_SASL_USERNAME`, `KAFKA_SASL_PASSWORD` | SASL account. |
-| `KAFKA_SSL_CA_LOCATION` | CA file path inside the container, for example `/run/certs/kafka-ca.crt`. |
-
-> **Important:** `KAFKA_GROUP_ID` must never be the group of one of your applications. Members
-> of the same group share the topic's partitions, so QueueHunter would take partitions away from
-> your consumers. Use the empty default or a dedicated name such as `queuehunter-observer`.
-
-The Kafka account needs read and describe on the topic and read on QueueHunter's group.
-
-## Access control
-
-QueueHunter Free has no built-in user sign-in. Anyone who can reach the web port can read the
-captured messages, so restrict access to it; see [HTTPS and remote access](INSTALL.md#https-and-remote-access).
+See the [Apache Kafka ACL reference](https://kafka.apache.org/44/security/authorization-and-acls/) for assigning these permissions.

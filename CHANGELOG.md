@@ -3,6 +3,13 @@
 Only versions published in this repository are listed. Each entry links to its GitHub release,
 which contains the package, its checksum and the software bill of materials.
 
+## [0.1.53](https://github.com/herbalydigital/queuehunter-free/releases/tag/v0.1.53) — 2026-12-17
+
+- Security: the web build uses Vite 8.3.7, which fixes the critical advisory GHSA-p4f5-76q4-ffq7 (Vite 8.3.0 to
+  8.3.6).
+- The package now includes the current installation guide (`INSTALL.md`), with the version it was built for.
+- No configuration changes are needed. Upgrades keep your settings and captured messages.
+
 ## [0.1.52](https://github.com/herbalydigital/queuehunter-free/releases/tag/v0.1.52) — 2026-12-14
 
 - RabbitMQ: when the acknowledgement to the broker fails after a message was saved, the message is no longer saved a

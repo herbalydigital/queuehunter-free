@@ -1,36 +1,38 @@
-# Backup and restore
+## Backup and restore commands
 
-QueueHunter keeps its state in three places:
+For the sample fresh Compose project, the API stores its data in `queuehunter-onprem_queuehunter-data`. List the project volumes with `docker volume ls --filter label=com.docker.compose.project=queuehunter-onprem`. Use your project and volume names below. For an upgraded install repeat the original Compose arguments, including any env files and image overrides.
 
-| What | Where |
-|---|---|
-| Configuration | `.env` in the installation directory (contains secrets) |
-| Broker CA certificates | `certs/` in the installation directory |
-| Captured messages, history, installation id, license cache | Docker volume `queuehunter-onprem_queuehunter-data` |
-
-## Back up
+Stop the API so the SQLite database can be read consistently. Run the following commands from the installation directory. The backup directory contains private settings and captured messages.
 
 ```sh
-cd /opt/queuehunter
+umask 077
+mkdir -m 700 backup-manual
 docker compose -p queuehunter-onprem -f compose.prebuilt.yaml stop api
-docker run --rm -v queuehunter-onprem_queuehunter-data:/data:ro -v "$PWD":/backup alpine \
-  tar -czf /backup/queuehunter-data-$(date +%Y%m%d).tar.gz -C /data .
+docker run --rm --network none \
+  -v queuehunter-onprem_queuehunter-data:/data:ro \
+  -v "$PWD/backup-manual":/backup alpine \
+  tar -czf /backup/queuehunter-data.tar.gz -C /data .
 docker compose -p queuehunter-onprem -f compose.prebuilt.yaml start api
-(umask 077; tar -czf queuehunter-config-$(date +%Y%m%d).tar.gz .env certs)
+tar -czf backup-manual/config.tar.gz .env certs
 ```
 
-Stopping the API for a moment makes the SQLite database consistent. Store the archives on
-protected storage: they contain your configuration secrets and captured message contents.
-
-## Restore
+Restore into a new volume. Keep the current volume, including any messages received since the backup. Read the tar listing before restoring and choose the matching pre-upgrade data archive when rolling back a migration.
 
 ```sh
-cd /opt/queuehunter
-docker compose -p queuehunter-onprem -f compose.prebuilt.yaml stop api frontend
-docker run --rm -v queuehunter-onprem_queuehunter-data:/data -v "$PWD":/backup alpine \
-  sh -c 'find /data -mindepth 1 -delete && tar -xzf /backup/queuehunter-data-YYYYMMDD.tar.gz -C /data && chown -R 10001:10001 /data'
-docker compose -p queuehunter-onprem -f compose.prebuilt.yaml up -d
+docker volume create queuehunter-restored
+docker run --rm --network none \
+  -v queuehunter-restored:/data \
+  -v "$PWD/backup-manual":/backup:ro alpine \
+  tar -xzpf /backup/queuehunter-data.tar.gz -C /data
 ```
 
-Restore `.env` and `certs/` from the configuration archive when needed. Restore a data backup
-only into the version that created it or a newer one.
+Create `restore.volume.yaml` in the installation directory with this Compose volume override.
+
+```yaml
+volumes:
+  queuehunter-data:
+    external: true
+    name: queuehunter-restored
+```
+
+Stop API and frontend. Restore `.env` and `certs/` from the configuration archive if those files changed, then bring up the stack with `-f restore.volume.yaml` last, after existing image overrides. Use `docker compose config --quiet` and verify the data volume, UI and license before returning the restored instance to service.

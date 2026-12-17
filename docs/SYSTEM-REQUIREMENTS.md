@@ -1,16 +1,9 @@
-# System requirements
+## Before you start
 
-- **OS / CPU:** Linux on x86-64 (amd64). ARM images are not provided.
-- **Container runtime:** a current, supported Docker Engine with the Docker Compose v2 plugin
-  (`docker compose version`).
-- **Resources:** at least 1 vCPU and 1 GB RAM for small workloads; disk for the captured
-  messages (plan for your message volume × size; the packages themselves need about 300 MB).
-- **Tools on the host:** `sh`, `tar`, `sha256sum`, `grep`.
-- **Network:** outbound HTTPS (443) to `queuehunter.com` for license validation, directly or
-  through an HTTPS proxy set with `HTTPS_PROXY` in `.env` (0.1.29 and later; 0.1.28 needs a direct
-  connection); network access to
-  your RabbitMQ (AMQP 5672 / AMQPS 5671) and/or Kafka brokers; an inbound port for the web UI
-  (default 5173), ideally limited to trusted users.
-- **Browsers:** current versions of Chrome, Edge, Firefox or Safari.
-- **Brokers:** RabbitMQ with AMQP 0-9-1; Apache Kafka or a Kafka-compatible broker with consumer
-  groups.
+Use a 64-bit x86 Linux host with a supported Docker Engine and the Compose v2 plugin. The installation validation host runs Docker Engine 28.1.1 and Compose 2.35.1. The installer uses `docker compose` and needs an account that can access the Docker daemon. Root access is needed on broker hosts only if you install packages or the RabbitMQ plugin there. Check the client, server and Compose versions with `docker version` and `docker compose version`.
+
+Allow at least 2 vCPUs, 4 GiB RAM and 10 GiB of free disk for a small deployment. These are starting allocations. Size the data volume separately for the message rate, payload size and retention window you expect. Docker needs space for the extracted archive and the previous images during an upgrade.
+
+Allow the API to reach the configured RabbitMQ AMQP listener (usually 5672 or 5671 with TLS), the management API when used (usually 15672 or 15671), or the advertised Apache Kafka listeners (commonly 9092). Allow HTTPS egress to the QueueHunter licensing service and your identity provider where applicable. Users reach the local UI port (default 5173), or the HTTPS proxy on 443. Keep the API container's port 8000 private. Check DNS and firewall rules from the Docker network as well as the host.
+
+Use a dedicated broker account. For RabbitMQ, create the application exchange and source queue before starting QueueHunter. In the RabbitMQ management UI, choose the correct virtual host, create the exchange under Exchanges and the source under Queues, then bind the queue with the intended routing key. Set the same exchange, queue and routing key in QueueHunter. It verifies the exchange and source and creates its own bound copy queue. Grant configure permissions for capture queues and bindings, read permissions for the captures and their source, and write permissions for replay destinations where replay is enabled. Limit the permissions to the intended virtual host and resources. Use the `management` tag only if QueueHunter uses the management HTTP API. For Kafka, grant topic read/describe and group read for a dedicated group. Grant write only for an edition and topic on which you intend to replay. Configure the broker as described in the [Kafka guide](kafka.md).

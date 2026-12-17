@@ -12,9 +12,9 @@ Run the commands from the installation directory (for example `/opt/queuehunter`
 
 ## Health endpoints
 
-- `GET /healthz` — the web proxy and API are running.
+- `GET /healthz` — the web proxy is running.
 - `GET /api/license/status` — license state (`active`, `offline_grace`, `inactive` = expired,
-  `invalid`, `unavailable`, `unconfigured`), edition and expiry. Remove the key before sharing the output.
+  `invalid`, `unavailable`, `unconfigured`), edition and expiry. Share only the fields needed to diagnose the problem.
 - `GET /api/config` — which brokers are configured and enabled.
 
 Both containers have Docker health checks; the web container starts after the API is healthy.
