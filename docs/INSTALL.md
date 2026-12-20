@@ -1,6 +1,6 @@
 # Install QueueHunter Free
 
-Verified for: Free 0.1.53 (2026-12-17)
+Verified for: Free 0.1.54 (2026-12-20)
 
 Free uses an annual license, valid for one year, renewable by email. Request it from [QueueHunter](https://queuehunter.com/) and follow the email confirmation to obtain the package and key. Free is read-only. You can inspect captured messages and the last 24 hours of history (up to five events per message). There is no sign-in. Renew using the link in your license email before the expiry date so broker capture can continue.
 
@@ -19,11 +19,11 @@ Use a dedicated broker account. For RabbitMQ, create the application exchange an
 Download the release and its `.sha256` file. Keep both in the same directory. With the published version substituted in the filenames, run the following commands.
 
 ```sh
-archive=queuehunter-free-0.1.53.tar.gz
+archive=queuehunter-free-0.1.54.tar.gz
 sha256sum -c "$archive.sha256"
-mkdir queuehunter-free-0.1.53
-tar -xzf "$archive" -C queuehunter-free-0.1.53
-cd queuehunter-free-0.1.53
+mkdir queuehunter-free-0.1.54
+tar -xzf "$archive" -C queuehunter-free-0.1.54
+cd queuehunter-free-0.1.54
 sha256sum -c SHA256SUMS
 ```
 
@@ -132,7 +132,8 @@ within seconds. Copies still waiting in it are lost; captured messages already s
 1. Verify and extract the new archive into its own permanent directory. Record the original Compose project name and the paths to its configuration files and private `.env`. Save the Compose files, `.env`, TLS files and a copy of the licensing/data backup in a restricted location.
 2. Before upgrading, add `QUEUEHUNTER_ALLOWED_HOSTS` to existing configurations that do not already set it. Run `QH_PROJECT=your-project ./install.sh` from the new archive using the existing project name. The installer finds the original Compose and env files, loads the new images, stops the API and writes each API volume to `backup-<time>/<volume>.tar.gz`. After backup it starts the API and frontend with the new image override. Schedule an interruption while the API is stopped. Use `QH_BACKUP=0` only after taking a consistent backup yourself.
 3. Verify `docker compose ps` with the original project and Compose files plus the new `compose.release.yaml`. Open the UI, confirm the license and check capture on each configured source with a sample message. Retain the old release directory and backups until the new release is accepted.
-4. To roll back, use the same project, env and Compose arguments with `rollback.images.yaml` last, after all image overrides. If the upgrade migrated data, stop the API and frontend and restore the old volume backups before bringing up the old images. Restore to a new volume first and inspect the archive and ownership, then point the Compose project to the restored volume. Keep the post-upgrade volume until the restored instance is checked. Do not remove application volumes during an upgrade.
+4. `install.sh` records the starting images and the data backup once per upgrade in the project's `.queuehunter-upgrade/` directory. If an upgrade is interrupted, run the same package again: it keeps the original rollback point and backup. Another package, or containers that match neither version, stop the upgrade until the recorded one is finished or rolled back.
+5. To roll back, use the same project, env and Compose arguments with `rollback.images.yaml` last, after all image overrides. If the upgrade migrated data, stop the API and frontend and restore the old volume backups before bringing up the old images. Restore to a new volume first and inspect the archive and ownership, then point the Compose project to the restored volume. Keep the post-upgrade volume until the restored instance is checked. Do not remove application volumes during an upgrade.
 
 The Kafka quarantine storage change shipped in Free 0.1.49, Team 0.1.43, Business 0.1.51 and Enterprise 0.1.53. Use the backup from before crossing one of these versions if rolling back across it.
 

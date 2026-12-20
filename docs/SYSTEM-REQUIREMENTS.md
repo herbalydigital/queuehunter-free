@@ -1,3 +1,5 @@
+# System requirements
+
 ## Before you start
 
 Use a 64-bit x86 Linux host with a supported Docker Engine and the Compose v2 plugin. The installation validation host runs Docker Engine 28.1.1 and Compose 2.35.1. The installer uses `docker compose` and needs an account that can access the Docker daemon. Root access is needed on broker hosts only if you install packages or the RabbitMQ plugin there. Check the client, server and Compose versions with `docker version` and `docker compose version`.

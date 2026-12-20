@@ -3,6 +3,10 @@
 Only versions published in this repository are listed. Each entry links to its GitHub release,
 which contains the package, its checksum and the software bill of materials.
 
+## [0.1.54](https://github.com/herbalydigital/queuehunter-free/releases/tag/v0.1.54) — 2026-12-20
+
+- The API and web images use glibc 2.44-r34 to fix CVE-2026-136270. Upgrade both images with the included installer.
+
 ## [0.1.53](https://github.com/herbalydigital/queuehunter-free/releases/tag/v0.1.53) — 2026-12-17
 
 - Security: the web build uses Vite 8.3.7, which fixes the critical advisory GHSA-p4f5-76q4-ffq7 (Vite 8.3.0 to

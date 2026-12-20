@@ -1,4 +1,4 @@
-## Backup and restore commands
+# Backup and restore commands
 
 For the sample fresh Compose project, the API stores its data in `queuehunter-onprem_queuehunter-data`. List the project volumes with `docker volume ls --filter label=com.docker.compose.project=queuehunter-onprem`. Use your project and volume names below. For an upgraded install repeat the original Compose arguments, including any env files and image overrides.
 

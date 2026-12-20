@@ -1,4 +1,4 @@
-## Troubleshooting
+# Troubleshooting
 
 Start with `docker compose -p "$QH_PROJECT" -f compose.prebuilt.yaml ps` and `docker compose -p "$QH_PROJECT" -f compose.prebuilt.yaml logs --tail=100 api frontend` for a fresh installation. On an upgrade, use the deployed project's original Compose arguments. Redact secrets, URLs containing credentials and message bodies before sharing logs.
 

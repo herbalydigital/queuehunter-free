@@ -1,3 +1,5 @@
+# Configuration
+
 ## Environment settings
 
 The installer uses the sample assigned to your selected profile. The defaults column below shows the value in that sample. Blank entries usually require a value only when their broker or sign-in provider is enabled. Keep credentials and key files private. A sample path inside the container is relative to the mount described in `certs/README.md`.
