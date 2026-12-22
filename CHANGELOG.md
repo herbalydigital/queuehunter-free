@@ -3,6 +3,13 @@
 Only versions published in this repository are listed. Each entry links to its GitHub release,
 which contains the package, its checksum and the software bill of materials.
 
+## [0.1.55](https://github.com/herbalydigital/queuehunter-free/releases/tag/v0.1.55) — 2026-12-22
+
+- Capture: a message whose correlation or conversation identifier contains an invalid Unicode character no longer
+  stops the capture of the messages after it. The message is saved with its original content, without the unusable
+  identifier, and shows a warning.
+- No configuration changes are needed. Upgrades keep your settings and captured messages.
+
 ## [0.1.54](https://github.com/herbalydigital/queuehunter-free/releases/tag/v0.1.54) — 2026-12-20
 
 - The API and web images use glibc 2.44-r34 to fix CVE-2026-136270. Upgrade both images with the included installer.
