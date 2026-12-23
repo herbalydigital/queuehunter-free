@@ -3,6 +3,15 @@
 Only versions published in this repository are listed. Each entry links to its GitHub release,
 which contains the package, its checksum and the software bill of materials.
 
+## [0.1.56](https://github.com/herbalydigital/queuehunter-free/releases/tag/v0.1.56) — 2026-12-23
+
+- License and environment checks: an error page from a proxy or a wrong route no longer deactivates a valid license.
+  QueueHunter treats such an answer as a connection failure: it keeps the license and the offline grace period, and
+  checks again soon. Refusals sent by the license service still take effect immediately.
+- Security (medium): the API and web images use glibc 2.44-r38 to fix CVE-2026-145112 and CVE-2026-146837. Upgrade both
+  images with the included installer.
+- No configuration changes are needed. Upgrades keep your settings and captured messages.
+
 ## [0.1.55](https://github.com/herbalydigital/queuehunter-free/releases/tag/v0.1.55) — 2026-12-22
 
 - Capture: a message whose correlation or conversation identifier contains an invalid Unicode character no longer
