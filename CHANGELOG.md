@@ -3,6 +3,13 @@
 Only versions published in this repository are listed. Each entry links to its GitHub release,
 which contains the package, its checksum and the software bill of materials.
 
+## [0.1.59](https://github.com/herbalydigital/queuehunter-free/releases/tag/v0.1.59) — 2026-12-24
+
+- API: `GET /api/messages/<broker>` now returns the newest messages of the broker you ask for. Earlier the list could be
+  empty when the other broker had more recent messages. The web interface was not affected. The Free history window still
+  applies.
+- No configuration changes are needed. Upgrades keep your settings and captured messages.
+
 ## [0.1.58](https://github.com/herbalydigital/queuehunter-free/releases/tag/v0.1.58) — 2026-12-24
 
 - Kafka capture: a record is now stored once, even if saving its offset and stepping back both fail and the listener
