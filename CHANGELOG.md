@@ -3,6 +3,13 @@
 Only versions published in this repository are listed. Each entry links to its GitHub release,
 which contains the package, its checksum and the software bill of materials.
 
+## [0.1.57](https://github.com/herbalydigital/queuehunter-free/releases/tag/v0.1.57) — 2026-12-24
+
+- Message details: a JSON message with a very wide array or object (measured with 150,000 items) no longer breaks the
+  details view or removes the message list. If a message still cannot be displayed, the details view says so, and the
+  list and the Close button keep working.
+- No configuration changes are needed. Upgrades keep your settings and captured messages.
+
 ## [0.1.56](https://github.com/herbalydigital/queuehunter-free/releases/tag/v0.1.56) — 2026-12-23
 
 - License and environment checks: an error page from a proxy or a wrong route no longer deactivates a valid license.
