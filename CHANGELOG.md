@@ -3,6 +3,13 @@
 Only versions published in this repository are listed. Each entry links to its GitHub release,
 which contains the package, its checksum and the software bill of materials.
 
+## [0.1.58](https://github.com/herbalydigital/queuehunter-free/releases/tag/v0.1.58) — 2026-12-24
+
+- Kafka capture: a record is now stored once, even if saving its offset and stepping back both fail and the listener
+  restarts, or the QueueHunter API restarts between storing the record and saving its offset. This applies to records
+  captured after the upgrade. Equal content at another offset is still stored as a separate message.
+- No configuration changes are needed. Upgrades keep your settings and captured messages.
+
 ## [0.1.57](https://github.com/herbalydigital/queuehunter-free/releases/tag/v0.1.57) — 2026-12-24
 
 - Message details: a JSON message with a very wide array or object (measured with 150,000 items) no longer breaks the

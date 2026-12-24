@@ -1,7 +1,7 @@
 name: queuehunter-onprem
 services:
   api:
-    image: queuehunter-api:qh-d0b351a346fd-free-own
+    image: queuehunter-api:qh-20cc02c74c39-free-own
     env_file:
       - .env
     environment:
@@ -32,7 +32,7 @@ services:
       retries: 3
 
   frontend:
-    image: queuehunter-web:qh-d0b351a346fd
+    image: queuehunter-web:qh-20cc02c74c39
     command: ["nginx", "-c", "/tmp/nginx.conf", "-g", "daemon off;"]
     environment:
       MAX_PAYLOAD_SIZE_MB: ${MAX_PAYLOAD_SIZE_MB:-10}
