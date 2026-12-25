@@ -1,6 +1,6 @@
 # Install QueueHunter Free
 
-Verified for: Free 0.1.59 (2026-12-24)
+Verified for: Free 0.1.60 (2026-12-25)
 
 Free uses an annual license, valid for one year, renewable by email. Request it from [QueueHunter](https://queuehunter.com/) and follow the email confirmation to obtain the package and key. Free is read-only. You can inspect captured messages and the last 24 hours of history (up to five events per message). There is no sign-in. Renew using the link in your license email before the expiry date so broker capture can continue.
 
@@ -19,11 +19,11 @@ Use a dedicated broker account. For RabbitMQ, create the application exchange an
 Download the release and its `.sha256` file. Keep both in the same directory. With the published version substituted in the filenames, run the following commands.
 
 ```sh
-archive=queuehunter-free-0.1.59.tar.gz
+archive=queuehunter-free-0.1.60.tar.gz
 sha256sum -c "$archive.sha256"
-mkdir queuehunter-free-0.1.59
-tar -xzf "$archive" -C queuehunter-free-0.1.59
-cd queuehunter-free-0.1.59
+mkdir queuehunter-free-0.1.60
+tar -xzf "$archive" -C queuehunter-free-0.1.60
+cd queuehunter-free-0.1.60
 sha256sum -c SHA256SUMS
 ```
 

@@ -3,6 +3,12 @@
 Only versions published in this repository are listed. Each entry links to its GitHub release,
 which contains the package, its checksum and the software bill of materials.
 
+## [0.1.60](https://github.com/herbalydigital/queuehunter-free/releases/tag/v0.1.60) — 2026-12-25
+
+- License renewal: when a license has expired or was refused, QueueHunter now checks it again within 15 minutes instead of
+  24 hours. After you renew, access returns without restarting the API. A valid license is still checked once a day.
+- No configuration changes are needed. Upgrades keep your settings and captured messages.
+
 ## [0.1.59](https://github.com/herbalydigital/queuehunter-free/releases/tag/v0.1.59) — 2026-12-24
 
 - API: `GET /api/messages/<broker>` now returns the newest messages of the broker you ask for. Earlier the list could be

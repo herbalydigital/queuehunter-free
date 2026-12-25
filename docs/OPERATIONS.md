@@ -27,7 +27,8 @@ check. A Free license key is valid for one year. From 30 days before it expires 
 notice with a link to the [renewal page](https://queuehunter.com/free-renew.html), and you receive a reminder email 10 days and 1 day
 before. Renewal is free and keeps the same key; the installation picks up the new expiry date at its
 next daily license check, or at once when you restart the API. An expired key shows the license as
-expired and stops showing messages until it is renewed.
+expired and stops showing messages until it is renewed. After you renew an expired key, version 0.1.60
+and later notice it within 15 minutes.
 
 ## Uninstall
 
