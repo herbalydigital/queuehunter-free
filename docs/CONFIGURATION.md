@@ -41,6 +41,7 @@ The installer uses the sample assigned to your selected profile. The defaults co
 | `KAFKA_DOCKER_BOOTSTRAP_SERVERS` | Optional | (blank) | Alternate bootstrap list inside Compose | `kafka.example.com:9092` |
 | `RABBITMQ_CAPTURE_MAX_MB` | Optional | `1024` | Disk cap per capture queue in MiB. Zero disables the limit | `1024` |
 | `RABBITMQ_CAPTURE_EXPIRES_HOURS` | Optional | `168` | Idle lifetime of an unused capture queue in hours. Zero disables expiry | `168` |
+| `LOG_LEVEL` | Optional | `INFO` | API log detail in capitals: `DEBUG`, `INFO`, `WARNING` or `ERROR` | `INFO` |
 
 ## Apache Kafka
 

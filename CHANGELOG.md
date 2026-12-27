@@ -3,6 +3,15 @@
 Only versions published in this repository are listed. Each entry links to its GitHub release,
 which contains the package, its checksum and the software bill of materials.
 
+## [0.1.61](https://github.com/herbalydigital/queuehunter-free/releases/tag/v0.1.61) — 2026-12-27
+
+- Search: a Kafka header value that is shown as readable text in the message details can now be found by that text, or by
+  a part of it. This also works for messages captured before the upgrade. Earlier only the header name was found.
+- Documentation: more detail on operation, log settings and removal, and a corrected offline period. If the license service
+  cannot be reached, QueueHunter keeps working for up to 33 days after the last successful check (the guide said 3 days),
+  but never past the expiry date of the license.
+- No configuration changes are needed. Upgrades keep your settings and captured messages.
+
 ## [0.1.60](https://github.com/herbalydigital/queuehunter-free/releases/tag/v0.1.60) — 2026-12-25
 
 - License renewal: when a license has expired or was refused, QueueHunter now checks it again within 15 minutes instead of
