@@ -3,6 +3,17 @@
 Only versions published in this repository are listed. Each entry links to its GitHub release,
 which contains the package, its checksum and the software bill of materials.
 
+## [0.1.62](https://github.com/herbalydigital/queuehunter-free/releases/tag/v0.1.62) — 2026-12-28
+
+- RabbitMQ capture: after you change the source queue, exchange or routing key, messages of the earlier source are no
+  longer stored under the new source's name. QueueHunter removes the old binding from its own copy queue and stores the
+  copies still waiting there under the earlier source. Your own queues, exchanges and bindings are not changed.
+- Before you upgrade: do not change RabbitMQ sources together with this update. Start the new version once with your
+  current sources, then change them. At that first start QueueHunter cannot tell where the copies waiting in its queue
+  came from. It stores them under the configured source and logs a warning with their number.
+- `RABBITMQ_PREFETCH_COUNT` no longer has an effect: copies are now taken from the copy queue one at a time.
+- Upgrades keep your settings and captured messages.
+
 ## [0.1.61](https://github.com/herbalydigital/queuehunter-free/releases/tag/v0.1.61) — 2026-12-27
 
 - Search: a Kafka header value that is shown as readable text in the message details can now be found by that text, or by
