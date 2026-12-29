@@ -24,7 +24,7 @@ The installer uses the sample assigned to your selected profile. The defaults co
 | `RABBITMQ_CAPTURE_ROUTING_KEY` | Optional | (blank) | Routing key or pattern for the capture binding | `orders.#` |
 | `RABBITMQ_DLX` | Optional | `queuehunter.capture.dlx` | Dead-letter exchange for the capture configuration | `orders.dlx` |
 | `RABBITMQ_DLQ` | Optional | `queuehunter-capture-dlq` | Queue used with the dead-letter configuration | `orders.dlq` |
-| `RABBITMQ_PREFETCH_COUNT` | Optional | `10` | Maximum unacknowledged deliveries per consumer | `50` |
+| `RABBITMQ_PREFETCH_COUNT` | Optional | `10` | Maximum unacknowledged deliveries per consumer. Free ignores it and takes one copy at a time | `50` |
 | `DB_RETRY_ATTEMPTS` | Optional | `3` | Number of retry attempts on transient database writes | `5` |
 | `DB_RETRY_DELAY_SECONDS` | Optional | `1` | Delay between database write retries | `0.2` |
 | `KAFKA_BOOTSTRAP_SERVERS` | For Kafka | (blank) | Comma-separated bootstrap host and port pairs | `kafka.example.com:9092` |

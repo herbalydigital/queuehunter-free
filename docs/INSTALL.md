@@ -1,6 +1,6 @@
 # Install QueueHunter Free
 
-Verified for: Free 0.1.62 (2026-12-28)
+Verified for: Free 0.1.65 (2026-12-29)
 
 Free uses an annual license, valid for one year, renewable by email. Request it from [QueueHunter](https://queuehunter.com/) and follow the email confirmation to obtain the package and key. Free is read-only. You can inspect captured messages and the last 24 hours of history (up to five events per message). There is no sign-in. Renew using the link in your license email before the expiry date so broker capture can continue.
 
@@ -19,11 +19,11 @@ Use a dedicated broker account. For RabbitMQ, create the application exchange an
 Download the release and its `.sha256` file. Keep both in the same directory. With the published version substituted in the filenames, run the following commands.
 
 ```sh
-archive=queuehunter-free-0.1.62.tar.gz
+archive=queuehunter-free-0.1.65.tar.gz
 sha256sum -c "$archive.sha256"
-mkdir queuehunter-free-0.1.62
-tar -xzf "$archive" -C queuehunter-free-0.1.62
-cd queuehunter-free-0.1.62
+mkdir queuehunter-free-0.1.65
+tar -xzf "$archive" -C queuehunter-free-0.1.65
+cd queuehunter-free-0.1.65
 sha256sum -c SHA256SUMS
 ```
 
@@ -60,7 +60,7 @@ The installer uses the sample assigned to your selected profile. The defaults co
 | `RABBITMQ_CAPTURE_ROUTING_KEY` | Optional | (blank) | Routing key or pattern for the capture binding | `orders.#` |
 | `RABBITMQ_DLX` | Optional | `queuehunter.capture.dlx` | Dead-letter exchange for the capture configuration | `orders.dlx` |
 | `RABBITMQ_DLQ` | Optional | `queuehunter-capture-dlq` | Queue used with the dead-letter configuration | `orders.dlq` |
-| `RABBITMQ_PREFETCH_COUNT` | Optional | `10` | Maximum unacknowledged deliveries per consumer | `50` |
+| `RABBITMQ_PREFETCH_COUNT` | Optional | `10` | Maximum unacknowledged deliveries per consumer. Free ignores it and takes one copy at a time | `50` |
 | `DB_RETRY_ATTEMPTS` | Optional | `3` | Number of retry attempts on transient database writes | `5` |
 | `DB_RETRY_DELAY_SECONDS` | Optional | `1` | Delay between database write retries | `0.2` |
 | `KAFKA_BOOTSTRAP_SERVERS` | For Kafka | (blank) | Comma-separated bootstrap host and port pairs | `kafka.example.com:9092` |

@@ -3,6 +3,22 @@
 Only versions published in this repository are listed. Each entry links to its GitHub release,
 which contains the package, its checksum and the software bill of materials.
 
+## [0.1.65](https://github.com/herbalydigital/queuehunter-free/releases/tag/v0.1.65) — 2026-12-29
+
+- Check before you upgrade: the capture queue name in `RABBITMQ_MIRROR_QUEUE` (default `queuehunter-capture`) must differ
+  from your source queue (`RABBITMQ_SOURCE_QUEUE` or an entry in `RABBITMQ_SOURCES`) and from the dead-letter queue in
+  `RABBITMQ_DLQ`. If the capture queue has the same name as one of them, RabbitMQ capture stays off after the upgrade
+  until you set a different capture queue name and restart QueueHunter.
+- RabbitMQ capture: QueueHunter now refuses such a configuration in the single-queue settings too. Earlier it treated your
+  application's queue as its own capture queue: it could take messages from it and try to delete it. The server log names
+  the setting to change. Captured messages stay readable meanwhile and Kafka keeps working.
+- Message search: if a new search ran out of time before it found its first match, the messages of the previous search
+  stayed in the list. A new search now clears them. The page still tells you that the search is not finished and lets you
+  continue it.
+- Search: a zero byte in one Kafka header no longer hides the headers after it from search. This also works for messages
+  captured before the upgrade.
+- Upgrades keep your settings and captured messages.
+
 ## [0.1.62](https://github.com/herbalydigital/queuehunter-free/releases/tag/v0.1.62) — 2026-12-28
 
 - RabbitMQ capture: after you change the source queue, exchange or routing key, messages of the earlier source are no
