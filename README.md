@@ -1,40 +1,46 @@
 # QueueHunter Free
 
-**Find, inspect and trace stuck messages across RabbitMQ and Kafka — self-hosted.**
+Search captured RabbitMQ and Apache Kafka messages in one read-only dashboard.
+QueueHunter stores the messages on your own server.
 
-QueueHunter is a message debugging tool for development, staging and production.
-It captures messages from RabbitMQ and Kafka into a local database and gives you a web UI to
-search them, inspect payloads and headers, and follow a message's recent history.
+[**Try the live demo**](https://queuehunter.com/demo/) · [Get a free license](https://queuehunter.com/#pricing) · [Download](https://github.com/herbalydigital/queuehunter-free/releases/latest) · [Quick start](#quick-start)
 
-**Website and Free license key:** [queuehunter.com](https://queuehunter.com/)
+## A missing confirmation email
 
-> QueueHunter Free is the free, read-only edition of the self-hosted product. It needs a Free
-> license key, which you request with your email address on [queuehunter.com](https://queuehunter.com/#pricing).
-> The key is valid for one year and can be renewed by email at no cost. No payment details are needed.
+The customer paid for `order-1042`. Searching the sample data for that order ID finds
+`payment.accepted` in Kafka and a confirmation request in RabbitMQ with an empty `email` field.
 
-## What you get
+![Sample data in QueueHunter Free. The RabbitMQ confirmation request has an empty email address. The Kafka payment event has the same order ID.](docs/images/message-search.png)
 
-| | QueueHunter Free |
-|---|---|
-| License | Free, valid for one year, renewable by email |
-| Deployment | Self-hosted, Docker Compose, your own server |
-| RabbitMQ and Kafka capture, search and inspection | ✓ |
-| Message list and search | ✓ messages captured in the last 7 days |
-| Recent message history | ✓ last 24 hours, up to 5 events per message |
-| Edit and replay captured messages | — (read-only) |
-| Full message history and related messages | — |
-| Kafka consumer-group lag and RabbitMQ queue/consumer health | — |
+[Investigate a missing invoice in your browser](https://queuehunter.com/#console) using sample data.
 
-QueueHunter Free is read-only: it never publishes, edits or removes messages on your brokers in
-this edition. It reads RabbitMQ through a separate capture queue, and Kafka with its own consumer group
-without committing offsets.
+## What Free captures
+
+| Source | How it works |
+| --- | --- |
+| RabbitMQ | A separate capture queue receives copies from the exchange. Your application keeps its own queue. |
+| Kafka | QueueHunter uses its own consumer group and reads without committing offsets. |
+
+Search the last **7 days** of captured messages by ID, payload or header. Open **Details**
+to inspect broker metadata and up to 5 history events per message from the last 24 hours.
+
+Free is **read-only**. It cannot edit, replay or delete messages on your brokers.
+The live demo also shows features outside Free, including related messages, full history,
+consumer group lag and queue health.
 
 ## Quick start
+
+| [![Order 1042, sample data](docs/images/missing-email.jpg)](https://queuehunter.com/videos/introducing-queuehunter/) | [![QueueHunter Free on Linux](docs/images/free-setup.jpg)](https://queuehunter.com/videos/getting-started-free/) |
+| --- | --- |
+| [Trace an order · 1:07](https://queuehunter.com/videos/introducing-queuehunter/) | [Install Free · 3:40](https://queuehunter.com/videos/getting-started-free/) |
+
+The setup video uses Free 0.1.62. Use the filenames below for the current release.
 
 Requirements: Linux x86-64, Docker Engine with Docker Compose v2, outbound HTTPS for license
 validation and network access to your brokers. See [system requirements](docs/SYSTEM-REQUIREMENTS.md).
 
-1. **Get a Free license key** on [queuehunter.com](https://queuehunter.com/#pricing).
+1. [**Request a free license key**](https://queuehunter.com/#pricing) by email. The key is valid for one year.
+   You can renew it by email at no cost. No payment details are required.
 2. **Download** `queuehunter-free-0.1.65.tar.gz` and its `.sha256` from the
    [latest release](https://github.com/herbalydigital/queuehunter-free/releases/latest), then verify and extract it:
    ```sh
@@ -53,7 +59,7 @@ validation and network access to your brokers. See [system requirements](docs/SY
    ./install.sh
    ```
 6. Open `http://<server>:5173/`. For access from other machines, put QueueHunter behind an HTTPS
-   reverse proxy ([installation guide](docs/INSTALL.md#https-and-remote-access)).
+   reverse proxy ([installation guide](docs/INSTALL.md#network-exposure-and-https)).
 
 ## Documentation
 
