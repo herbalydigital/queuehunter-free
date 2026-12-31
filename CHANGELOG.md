@@ -3,6 +3,15 @@
 Only versions published in this repository are listed. Each entry links to its GitHub release,
 which contains the package, its checksum and the software bill of materials.
 
+## [0.1.66](https://github.com/herbalydigital/queuehunter-free/releases/tag/v0.1.66) — 2026-12-31
+
+- Storage view: with a very large message database (measured with 1.5 million messages) the view failed to load, because
+  counting the messages took longer than its three-second limit. It now opens and shows the file sizes and the free disk
+  space. If the counts cannot be finished in time, the page says that they are incomplete and shows no numbers.
+- Smaller databases show the same exact counts as before.
+- Updated a package that is used only to build the web interface.
+- Upgrades keep your settings and captured messages.
+
 ## [0.1.65](https://github.com/herbalydigital/queuehunter-free/releases/tag/v0.1.65) — 2026-12-29
 
 - Check before you upgrade: the capture queue name in `RABBITMQ_MIRROR_QUEUE` (default `queuehunter-capture`) must differ

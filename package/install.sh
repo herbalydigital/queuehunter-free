@@ -10,8 +10,8 @@ files=$(docker inspect "$project-api-1" --format '{{index .Config.Labels "com.do
 test -n "$files" || { echo 'An existing customer installation is required.' >&2; exit 1; }
 api_image=$(docker inspect "$project-api-1" --format '{{.Config.Image}}')
 web_image=$(docker inspect "$project-frontend-1" --format '{{.Config.Image}}')
-new_api='queuehunter-api:qh-401442d7f6a6-free-own'
-new_web='queuehunter-web:qh-401442d7f6a6'
+new_api='queuehunter-api:qh-894c72865b19-free-own'
+new_web='queuehunter-web:qh-894c72865b19'
 set -f
 saved_ifs=$IFS
 IFS=,

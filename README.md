@@ -41,11 +41,11 @@ validation and network access to your brokers. See [system requirements](docs/SY
 
 1. [**Request a free license key**](https://queuehunter.com/#pricing) by email. The key is valid for one year.
    You can renew it by email at no cost. No payment details are required.
-2. **Download** `queuehunter-free-0.1.65.tar.gz` and its `.sha256` from the
+2. **Download** `queuehunter-free-0.1.66.tar.gz` and its `.sha256` from the
    [latest release](https://github.com/herbalydigital/queuehunter-free/releases/latest), then verify and extract it:
    ```sh
-   sha256sum -c queuehunter-free-0.1.65.tar.gz.sha256
-   mkdir -p /opt/queuehunter && tar -xzf queuehunter-free-0.1.65.tar.gz -C /opt/queuehunter
+   sha256sum -c queuehunter-free-0.1.66.tar.gz.sha256
+   mkdir -p /opt/queuehunter && tar -xzf queuehunter-free-0.1.66.tar.gz -C /opt/queuehunter
    cd /opt/queuehunter
    ```
 3. **Create your private configuration** (the first run only creates `.env` and stops):
